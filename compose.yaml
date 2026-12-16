@@ -1,0 +1,23 @@
+services:
+  taskmate:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${TASKMATE_PORT:-8080}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      PasswordReset__ClientUrl: "${TASKMATE_CLIENT_URL:-}"
+      ConnectionStrings__DefaultConnection: ${TASKMATE_SQLSERVER_CONNECTION:?Set TASKMATE_SQLSERVER_CONNECTION to the SQL Server connection string}
+      Database__ApplyMigrationsOnStartup: "false"
+      Authentication__Jwt__SigningKey: ${TASKMATE_JWT_SECRET:?Set TASKMATE_JWT_SECRET to a unique secret of at least 32 characters}
+      Email__Host: ${TASKMATE_SMTP_HOST:?Set TASKMATE_SMTP_HOST}
+      Email__Port: ${TASKMATE_SMTP_PORT:-587}
+      Email__Username: ${TASKMATE_SMTP_USERNAME:?Set TASKMATE_SMTP_USERNAME}
+      Email__Password: ${TASKMATE_SMTP_PASSWORD:?Set TASKMATE_SMTP_PASSWORD}
+      Email__FromAddress: ${TASKMATE_SMTP_FROM:?Set TASKMATE_SMTP_FROM}
+      AllowedHosts: ${TASKMATE_ALLOWED_HOSTS:-*}
+    volumes:
+      - taskmate-data:/app/App_Data
+
+volumes:
+  taskmate-data:

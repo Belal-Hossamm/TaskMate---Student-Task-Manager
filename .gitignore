@@ -1,0 +1,38 @@
+# .NET build output
+**/bin/
+**/obj/
+**/bin_audit/
+**/node_modules/
+**/wwwroot/
+!backend/TaskMate.Api/wwwroot/.gitkeep
+.vs/
+*.user
+*.suo
+
+# Local database and runtime files
+**/App_Data/
+database/backups/
+*.db
+*.db-*
+*.bak
+*.mdf
+*.ldf
+*.sqlite
+*.sqlite3
+
+# Local secrets and developer tooling/cache
+.env
+.env.*
+!.env.example
+**/appsettings.Local.json
+.dotnet-home/
+.nuget/
+.tools/
+work/**
+outputs/
+*_out.txt
+**/taskmate-design-time.db
+
+# OS files
+.DS_Store
+Thumbs.db
